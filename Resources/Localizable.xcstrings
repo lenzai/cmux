@@ -7272,55 +7272,55 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usage: cmux read-screen [flags]\n\nRead terminal text from a surface as plain text.\n\nFlags:\n  --workspace <id|ref|index>   Target workspace (default: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Target surface (default: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Window context for workspace/surface refs and indexes\n  --scrollback                 Include scrollback (not just visible viewport)\n  --lines <n>                  Limit to the last n lines (implies --scrollback)\n  --selection                  Read only the active selection; cannot be combined with --scrollback or --lines\n\nExample:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "Usage: cmux read-screen [flags]\n\nRead terminal text from a surface as plain text.\n\nFlags:\n  --workspace <id|ref|index>   Target workspace (default: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Target surface (default: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Window context for workspace/surface refs and indexes\n  --scrollback                 Include scrollback (not just visible viewport)\n  --lines <n>                  Limit to the last n lines (implies --scrollback)\n  --ansi                       Keep colors and styles as ANSI (SGR) escapes; reads the bottom of the screen, or the last n lines with --lines\n  --selection                  Read only the active selection; cannot be combined with --scrollback or --lines\n\nExample:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用方法: cmux read-screen [flags]\n\nサーフェスのターミナルテキストをプレーンテキストとして読み取ります。\n\nフラグ:\n  --workspace <id|ref|index>   対象ワークスペース（既定: $CMUX_WORKSPACE_ID）\n  --surface <id|ref|index>     対象サーフェス（既定: $CMUX_SURFACE_ID）\n  --window <id|ref|index>      ワークスペース／サーフェスの参照とインデックスに使うウィンドウコンテキスト\n  --scrollback                 表示中のビューポートだけでなくスクロールバックも含める\n  --lines <n>                  末尾 n 行に制限する（--scrollback を含意）\n  --selection                  アクティブな選択範囲だけを読み取る（--scrollback、--lines との併用不可）\n\n例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "使用方法: cmux read-screen [flags]\n\nサーフェスのターミナルテキストをプレーンテキストとして読み取ります。\n\nフラグ:\n  --workspace <id|ref|index>   対象ワークスペース（既定: $CMUX_WORKSPACE_ID）\n  --surface <id|ref|index>     対象サーフェス（既定: $CMUX_SURFACE_ID）\n  --window <id|ref|index>      ワークスペース／サーフェスの参照とインデックスに使うウィンドウコンテキスト\n  --scrollback                 表示中のビューポートだけでなくスクロールバックも含める\n  --lines <n>                  末尾 n 行に制限する（--scrollback を含意）\n  --ansi                       色とスタイルを ANSI (SGR) エスケープとして保持する。画面の最下部、または --lines 指定時は末尾 n 行を読み取る\n  --selection                  アクティブな選択範囲だけを読み取る（--scrollback、--lines との併用不可）\n\n例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用法：cmux read-screen [flags]\n\n以纯文本读取某个表面的终端文本。\n\n标志:\n  --workspace <id|ref|index>   目标工作区（默认：$CMUX_WORKSPACE_ID）\n  --surface <id|ref|index>     目标表面（默认：$CMUX_SURFACE_ID）\n  --window <id|ref|index>      工作区/表面引用与索引的窗口上下文\n  --scrollback                 包含回滚内容（不只是可见视口）\n  --lines <n>                  限制为最后 n 行（隐含 --scrollback）\n  --selection                  只读取当前选区；不能与 --scrollback 或 --lines 同用\n\n示例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "用法：cmux read-screen [flags]\n\n以纯文本读取某个表面的终端文本。\n\n标志:\n  --workspace <id|ref|index>   目标工作区（默认：$CMUX_WORKSPACE_ID）\n  --surface <id|ref|index>     目标表面（默认：$CMUX_SURFACE_ID）\n  --window <id|ref|index>      工作区/表面引用与索引的窗口上下文\n  --scrollback                 包含回滚内容（不只是可见视口）\n  --lines <n>                  限制为最后 n 行（隐含 --scrollback）\n  --ansi                       以 ANSI (SGR) 转义序列保留颜色和样式；读取屏幕底部，或使用 --lines 时读取最后 n 行\n  --selection                  只读取当前选区；不能与 --scrollback 或 --lines 同用\n\n示例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwendung: cmux read-screen [Flags]\n\nTerminaltext von einer Oberfläche als Klartext lesen.\n\nFlags:\n  --workspace <id|ref|index>   Ziel-Arbeitsbereich (Standard: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Ziel-Oberfläche (Standard: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Fensterkontext für Arbeitsbereichs-/Oberflächen-Referenzen und -Indizes\n  --scrollback                 Scrollback einbeziehen (nicht nur den sichtbaren Ausschnitt)\n  --lines <n>                  Auf die letzten n Zeilen beschränken (impliziert --scrollback)\n  --selection                  Nur die aktive Auswahl lesen; kann nicht mit --scrollback oder --lines kombiniert werden\n\nBeispiel:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "Verwendung: cmux read-screen [Flags]\n\nTerminaltext von einer Oberfläche als Klartext lesen.\n\nFlags:\n  --workspace <id|ref|index>   Ziel-Arbeitsbereich (Standard: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Ziel-Oberfläche (Standard: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Fensterkontext für Arbeitsbereichs-/Oberflächen-Referenzen und -Indizes\n  --scrollback                 Scrollback einbeziehen (nicht nur den sichtbaren Ausschnitt)\n  --lines <n>                  Auf die letzten n Zeilen beschränken (impliziert --scrollback)\n  --ansi                       Farben und Stile als ANSI-Escapesequenzen (SGR) behalten; liest das Ende des Bildschirms, mit --lines die letzten n Zeilen\n  --selection                  Nur die aktive Auswahl lesen; kann nicht mit --scrollback oder --lines kombiniert werden\n\nBeispiel:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisation : cmux read-screen [options]\n\nLire le texte du terminal d’une surface d’affichage en texte brut.\n\nOptions :\n  --workspace <id|ref|index>   Espace de travail cible (par défaut : $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Surface d’affichage cible (par défaut : $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Contexte de fenêtre pour les références et index d’espace de travail/de surface d’affichage\n  --scrollback                 Inclure l’historique de défilement (pas seulement la zone d’affichage visible)\n  --lines <n>                  Limiter aux n dernières lignes (implique --scrollback)\n  --selection                  Lire uniquement la sélection active ; ne peut pas être combiné avec --scrollback ou --lines\n\nExemple :\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "Utilisation : cmux read-screen [options]\n\nLire le texte du terminal d’une surface d’affichage en texte brut.\n\nOptions :\n  --workspace <id|ref|index>   Espace de travail cible (par défaut : $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Surface d’affichage cible (par défaut : $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Contexte de fenêtre pour les références et index d’espace de travail/de surface d’affichage\n  --scrollback                 Inclure l’historique de défilement (pas seulement la zone d’affichage visible)\n  --lines <n>                  Limiter aux n dernières lignes (implique --scrollback)\n  --ansi                       Conserver couleurs et styles en séquences d'échappement ANSI (SGR) ; lit le bas de l'écran, ou les n dernières lignes avec --lines\n  --selection                  Lire uniquement la sélection active ; ne peut pas être combiné avec --scrollback ou --lines\n\nExemple :\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الاستخدام: cmux read-screen [flags]\n\nقراءة نص الطرفية من سطح كنص عادي.\n\nالخيارات:\n  --workspace <id|ref|index>   مساحة العمل المستهدفة (الافتراضي: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     السطح المستهدف (الافتراضي: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      سياق النافذة لمراجع ومؤشرات مساحة العمل/السطح\n  --scrollback                 تضمين التمرير للخلف (وليس فقط مساحة العرض المرئية)\n  --lines <n>                  الحد الأقصى لآخر n من الأسطر (يتضمن --scrollback)\n  --selection                  قراءة التحديد النشط فقط؛ لا يمكن دمجه مع --scrollback أو --lines\n\nمثال:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "الاستخدام: cmux read-screen [flags]\n\nقراءة نص الطرفية من سطح كنص عادي.\n\nالخيارات:\n  --workspace <id|ref|index>   مساحة العمل المستهدفة (الافتراضي: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     السطح المستهدف (الافتراضي: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      سياق النافذة لمراجع ومؤشرات مساحة العمل/السطح\n  --scrollback                 تضمين التمرير للخلف (وليس فقط مساحة العرض المرئية)\n  --lines <n>                  الحد الأقصى لآخر n من الأسطر (يتضمن --scrollback)\n  --ansi                       الإبقاء على الألوان والأنماط كتسلسلات هروب ANSI (SGR)؛ يقرأ أسفل الشاشة، أو آخر n من الأسطر مع --lines\n  --selection                  قراءة التحديد النشط فقط؛ لا يمكن دمجه مع --scrollback أو --lines\n\nمثال:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uso: cmux read-screen [flags]\n\nLee el texto de la terminal de una superficie como texto plano.\n\nFlags:\n  --workspace <id|ref|index>   Espacio de trabajo de destino (por defecto: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Superficie de destino (por defecto: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Contexto de ventana para referencias e índices de espacios de trabajo/superficies\n  --scrollback                 Incluye el scrollback (no solo el viewport visible)\n  --lines <n>                  Limita a las últimas n líneas (implica --scrollback)\n  --selection                  Lee solo la selección activa; no se puede combinar con --scrollback ni --lines\n\nEjemplo:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "Uso: cmux read-screen [flags]\n\nLee el texto de la terminal de una superficie como texto plano.\n\nFlags:\n  --workspace <id|ref|index>   Espacio de trabajo de destino (por defecto: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     Superficie de destino (por defecto: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      Contexto de ventana para referencias e índices de espacios de trabajo/superficies\n  --scrollback                 Incluye el scrollback (no solo el viewport visible)\n  --lines <n>                  Limita a las últimas n líneas (implica --scrollback)\n  --ansi                       Conserva colores y estilos como secuencias de escape ANSI (SGR); lee la parte inferior de la pantalla, o las últimas n líneas con --lines\n  --selection                  Lee solo la selección activa; no se puede combinar con --scrollback ni --lines\n\nEjemplo:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "用法: cmux read-screen [旗標]\n\n從介面讀取終端機文字並輸出為純文字。\n\n旗標:\n  --workspace <id|ref|index>   目標工作區 (預設值: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     目標介面 (預設值: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      工作區/介面參照和索引的視窗內容\n  --scrollback                 包含捲動歷程 (不只是可見的視埠)\n  --lines <n>                  限制為最後 n 行 (隱含 --scrollback)\n  --selection                  僅讀取當前選取的內容；不可與 --scrollback 或 --lines 同時使用\n\n範例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "用法: cmux read-screen [旗標]\n\n從介面讀取終端機文字並輸出為純文字。\n\n旗標:\n  --workspace <id|ref|index>   目標工作區 (預設值: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     目標介面 (預設值: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      工作區/介面參照和索引的視窗內容\n  --scrollback                 包含捲動歷程 (不只是可見的視埠)\n  --lines <n>                  限制為最後 n 行 (隱含 --scrollback)\n  --ansi                       以 ANSI (SGR) 跳脫序列保留顏色與樣式；讀取畫面底部，或搭配 --lines 時讀取最後 n 行\n  --selection                  僅讀取當前選取的內容；不可與 --scrollback 或 --lines 同時使用\n\n範例:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사용법: cmux read-screen [flags]\n\n화면에서 터미널 텍스트를 일반 텍스트로 읽습니다.\n\n플래그:\n  --workspace <id|ref|index>   대상 작업 공간 (기본값: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     대상 화면 (기본값: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      작업 공간/화면 참조 및 인덱스의 창 컨텍스트\n  --scrollback                 스크롤백 포함 (보이는 뷰포트뿐만 아니라)\n  --lines <n>                  마지막 n줄로 제한 (--scrollback 포함)\n  --selection                  활성 선택 영역만 읽기; --scrollback 또는 --lines와 함께 사용할 수 없음\n\n예시:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --selection"
+            "value": "사용법: cmux read-screen [flags]\n\n화면에서 터미널 텍스트를 일반 텍스트로 읽습니다.\n\n플래그:\n  --workspace <id|ref|index>   대상 작업 공간 (기본값: $CMUX_WORKSPACE_ID)\n  --surface <id|ref|index>     대상 화면 (기본값: $CMUX_SURFACE_ID)\n  --window <id|ref|index>      작업 공간/화면 참조 및 인덱스의 창 컨텍스트\n  --scrollback                 스크롤백 포함 (보이는 뷰포트뿐만 아니라)\n  --lines <n>                  마지막 n줄로 제한 (--scrollback 포함)\n  --ansi                       색상과 스타일을 ANSI(SGR) 이스케이프로 유지; 화면 맨 아래, 또는 --lines 사용 시 마지막 n줄을 읽음\n  --selection                  활성 선택 영역만 읽기; --scrollback 또는 --lines와 함께 사용할 수 없음\n\n예시:\n  cmux read-screen\n  cmux read-screen --surface surface:2 --scrollback --lines 200\n  cmux read-screen --surface surface:2 --ansi --lines 15\n  cmux read-screen --surface surface:2 --selection"
           }
         }
       }
@@ -7826,19 +7826,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--selection]"
+            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--ansi] [--selection]"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--selection]"
+            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--ansi] [--selection]"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--selection]"
+            "value": "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--ansi] [--selection]"
           }
         }
       }

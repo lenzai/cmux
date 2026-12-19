@@ -6270,6 +6270,10 @@ class TerminalController {
         )
     }
 
+    /// Byte budget for `surface.read_text` with `ansi`. Ghostty drops the
+    /// oldest rows until the tail fits, so this caps the reply, not the rows.
+    nonisolated static let readTextANSIMaxBytes = 4 * 1024 * 1024
+
     /// `surface.read_text` worker body (issue #5757). The former
     /// `ControlCommandCoordinator.surfaceReadText` ran the whole read — including
     /// the full-scrollback line tailing, candidate scoring, and base64 encoding —
@@ -6286,6 +6290,9 @@ class TerminalController {
     private nonisolated func v2SurfaceReadText(params: [String: Any]) -> V2CallResult {
         var includeScrollback = v2Bool(params, "scrollback") ?? false
         let lineLimit = v2Int(params, "lines")
+        // `ansi` returns the newest rows as VT with their rendered styles
+        // (SGR), so callers can tell dim or colored text from plain text.
+        let ansi = v2Bool(params, "ansi") ?? false
         if lineLimit != nil {
             includeScrollback = true
         }
@@ -6320,6 +6327,13 @@ class TerminalController {
             }
             if let lineLimit, lineLimit <= 0 {
                 return .finished(.err(code: "invalid_params", message: "lines must be greater than 0", data: nil))
+            }
+            if ansi, includeScrollback, lineLimit == nil {
+                return .finished(.err(
+                    code: "invalid_params",
+                    message: "ansi reads a bounded tail: pass lines instead of scrollback",
+                    data: nil
+                ))
             }
             // Consume the same terminal alias that the relay policy validates.
             let explicitSurfaceID = self.v2UUID(params, "surface_id") ?? self.v2UUID(params, "terminal_id")
@@ -6439,6 +6453,38 @@ class TerminalController {
             }
             if self.readTextAwaitsSurfaceStart(terminalSurface, deadline: surfaceStartDeadline) {
                 return .surfaceStarting
+            }
+            if ansi {
+                // Ghostty formats only the requested tail, bounded in bytes,
+                // so the read stays cheap on the main actor. Without `lines`
+                // the tail is the screen's height: the bottom of the screen,
+                // whatever the scroll position.
+                guard let rows = lineLimit ?? terminalSurface.rawSizingSample()?.rows,
+                      rows > 0 else {
+                    return .finished(Self.readTextTerminalNotRunningResult(
+                        workspaceID: workspaceID,
+                        surfaceID: surfaceId,
+                        reason: terminalSurface.runtimeUnavailableReason
+                    ))
+                }
+                guard let vt = terminalSurface.readBoundedScreenTailVT(
+                    maxRows: rows,
+                    maxBytes: Self.readTextANSIMaxBytes
+                ) else {
+                    return .finished(.err(code: "internal_error", message: "Failed to read terminal text", data: nil))
+                }
+                let text = Self.normalizedMobileVTExportText(vt)
+                let windowID = resolvedWindowID
+                return .finished(.ok([
+                    "text": text,
+                    "base64": text.data(using: .utf8)?.base64EncodedString() ?? "",
+                    "workspace_id": workspaceID.uuidString,
+                    "workspace_ref": self.v2Ref(kind: .workspace, uuid: workspaceID),
+                    "surface_id": surfaceId.uuidString,
+                    "surface_ref": self.v2Ref(kind: .surface, uuid: surfaceId),
+                    "window_id": self.v2OrNull(windowID?.uuidString),
+                    "window_ref": self.v2Ref(kind: .window, uuid: windowID),
+                ]))
             }
             guard let rawSnapshot = self.readTerminalTextRawSnapshot(
                 terminalSurface: terminalSurface,
