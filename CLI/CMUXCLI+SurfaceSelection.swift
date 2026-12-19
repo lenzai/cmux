@@ -192,11 +192,13 @@ extension CMUXCLI {
           --window <id|ref|index>      Window context for workspace/surface refs and indexes
           --scrollback                 Include scrollback (not just visible viewport)
           --lines <n>                  Limit to the last n lines (implies --scrollback)
+          --ansi                       Keep colors and styles as ANSI (SGR) escapes; reads the bottom of the screen, or the last n lines with --lines
           --selection                  Read only the active selection; cannot be combined with --scrollback or --lines
 
         Example:
           cmux read-screen
           cmux read-screen --surface surface:2 --scrollback --lines 200
+          cmux read-screen --surface surface:2 --ansi --lines 15
           cmux read-screen --surface surface:2 --selection
         """)
     }
@@ -211,7 +213,7 @@ extension CMUXCLI {
     static var readScreenUsageLine: String {
         String(
             localized: "cli.usage.readScreen",
-            defaultValue: "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--selection]"
+            defaultValue: "read-screen [--workspace <id|ref|index>] [--surface <id|ref|index>] [--window <id|ref|index>] [--scrollback] [--lines <n>] [--ansi] [--selection]"
         )
     }
 }

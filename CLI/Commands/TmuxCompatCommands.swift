@@ -161,6 +161,7 @@ struct ReadScreenCommand: SharedLegacyFacadeCommand {
     @Option(name: .customLong("window"), completion: windowCompletion) var windowID: String?
     @Flag(name: .customLong("scrollback")) var scrollback = false
     @Option(name: .customLong("lines")) var lines: String?
+    @Flag(name: .customLong("ansi")) var ansi = false
     @Flag(name: .customLong("selection")) var selection = false
     @Argument(parsing: .allUnrecognized) var arguments: [String] = []
     static let configuration = CommandConfiguration(commandName: "read-screen", helpNames: [])

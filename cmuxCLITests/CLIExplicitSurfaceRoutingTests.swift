@@ -255,6 +255,53 @@ struct CLIExplicitSurfaceRoutingTests {
         #expect(readParams["surface_id"] as? String == Self.numericSurfaceId)
     }
 
+    @Test func readScreenAnsiSendsAnsiParamAndPrintsEscapes() throws {
+        let socketPath = Self.makeSocketPath("ansi")
+        let listenerFD = try Self.bindUnixSocket(at: socketPath)
+        defer {
+            Darwin.close(listenerFD)
+            unlink(socketPath)
+        }
+
+        let state = ServerState()
+        let handled = Self.startMockServer(listenerFD: listenerFD, state: state) { line in
+            guard let payload = Self.jsonObject(line),
+                  let id = payload["id"] as? String,
+                  let method = payload["method"] as? String else {
+                return Self.malformedRequestResponse(raw: line)
+            }
+            switch method {
+            case "surface.read_text":
+                return Self.v2Response(id: id, ok: true, result: ["text": "\u{1B}[2msuggested\u{1B}[0m\n"])
+            default:
+                return Self.v2Response(
+                    id: id,
+                    ok: false,
+                    error: ["code": "unexpected_method", "message": method]
+                )
+            }
+        }
+
+        let result = Self.runProcess(
+            executablePath: try Self.bundledCLIPath(),
+            arguments: ["read-screen", "--surface", Self.targetSurfaceRef, "--ansi", "--lines", "15"],
+            environment: cliEnvironment(socketPath: socketPath),
+            timeout: Self.processTimeout
+        )
+
+        #expect(handled.wait(timeout: .now() + Self.serverTimeout) == .success)
+        #expect(state.errorsSnapshot().isEmpty, Comment(rawValue: state.errorsSnapshot().joined(separator: "\n")))
+        #expect(!result.timedOut, Comment(rawValue: result.stderr))
+        #expect(result.status == 0, Comment(rawValue: result.stderr + result.stdout))
+        #expect(result.stdout.contains("\u{1B}[2msuggested"), Comment(rawValue: result.stdout))
+
+        let requests = try state.requestObjects()
+        let readParams = try #require(requests.last?["params"] as? [String: Any])
+        #expect(requests.last?["method"] as? String == "surface.read_text")
+        #expect(readParams["ansi"] as? Bool == true)
+        #expect(readParams["lines"] as? Int == 15)
+    }
+
     @Test func readSelectionPlainOutputIncludesSourceContext() throws {
         let (result, requests) = try runSelectionCommand(
             name: "plain",

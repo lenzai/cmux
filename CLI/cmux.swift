@@ -9255,7 +9255,7 @@ struct CMUXCLI {
             let (sfArg, rem1) = parseOption(rem0, name: "--surface")
             let (windowOpt, rem2) = parseOption(rem1, name: "--window")
             let (linesArg, rem3) = parseOption(rem2, name: "--lines")
-            let trailing = rem3.filter { $0 != "--scrollback" }
+            let trailing = rem3.filter { $0 != "--scrollback" && $0 != "--ansi" }
             if !trailing.isEmpty {
                 throw CLIError(message: "read-screen: unexpected arguments: \(trailing.joined(separator: " "))")
             }
@@ -9282,6 +9282,9 @@ struct CMUXCLI {
                 }
                 params["lines"] = lineCount
                 params["scrollback"] = true
+            }
+            if rem3.contains("--ansi") {
+                params["ansi"] = true
             }
 
             let payload = try client.sendV2(method: "surface.read_text", params: params)
